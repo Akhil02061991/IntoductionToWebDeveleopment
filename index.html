@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Page</title>
+  <meta name="description" content="A short description of the page" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="Homepage">
+        <!-- Replace with your SVG or image file if you have one -->
+        <img src="logo.svg" alt="Site Logo" width="40" height="40" />
+        <span class="site-title">Site Title</span>
+      </a>
+
+      <button class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true">☰</span>
+      </button>
+
+      <nav id="primary-navigation" class="primary-navigation" role="navigation" aria-label="Primary">
+        <ul>
+          <li><a href="#" aria-current="page">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+    <article>
+      <h2>Welcome</h2>
+      <p>This is a basic HTML structure to get you started.</p>
+    </article>
+  </main>
+
+  <section id="about-me" class="about-me" aria-labelledby="about-me-heading" role="region">
+    <header>
+      <h2 id="about-me-heading">About Me — Software Developer</h2>
+    </header>
+    <p>
+       I'm a software developer who builds reliable, maintainable web applications and backend services.
+       I work primarily with JavaScript and TypeScript (including React and Node.js) and Python, 
+       designing RESTful and GraphQL APIs, 
+       implementing automated unit and integration tests and tuning frontend performance. 
+       I have experience working with cloud platforms (such as AWS and Azure), containerization using Docker, CI/CD pipelines, and both relational and NoSQL databases. 
+       I prioritize accessibility, observability, and developer experience, collaborate closely with designers and product teams to deliver user-centered solutions, and mentor junior engineers to raise team quality.
+       I favor iterative delivery that balances speed with long-term maintainability and use tooling and automation to keep projects consistent and easy to operate.
+    </p>
+
+    <h3>Skills</h3>
+    <ul class="skills-list">
+      <li><strong>Languages:</strong> JavaScript, TypeScript, Python</li>
+      <li><strong>Frontend:</strong> React, HTML5, CSS3, Accessibility (WCAG)</li>
+      <li><strong>Backend & APIs:</strong> Node.js, Express, REST, GraphQL</li>
+      <li><strong>Databases:</strong> PostgreSQL, MongoDB</li>
+      <li><strong>DevOps & Tools:</strong> Docker, Git, GitHub Actions, CI/CD</li>
+      <li><strong>Testing:</strong> Jest, React Testing Library, pytest</li>
+      <li><strong>Cloud:</strong> AWS, Azure</li>
+      <li><strong>Other:</strong> TDD, Observability, Performance Optimization, Automated Deployments</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="projects" aria-labelledby="projects-heading" role="region">
+    <header>
+      <h2 id="projects-heading">Projects</h2>
+      <p>Selected projects that showcase my work in web applications, APIs, and tooling. Each entry below has a short description and the primary technologies used.</p>
+    </header>
+
+    <div class="project-list">
+      <article class="project" aria-labelledby="proj-alpha-title">
+        <figure>
+          <img src="project-alpha.png" alt="Screenshot of Project Alpha" width="320" height="180" />
+          <figcaption>Project Alpha — interactive dashboard</figcaption>
+        </figure>
+        <h3 id="proj-alpha-title">Project Alpha</h3>
+        <p>Project Alpha is a data-driven dashboard that visualizes operational metrics in real time. I built the frontend in React with TypeScript and implemented a Node.js service that aggregates and exposes metrics through a performant REST API.</p>
+        <p><strong>Tech:</strong> React, TypeScript, Node.js, PostgreSQL</p>
+      </article>
+
+      <article class="project" aria-labelledby="proj-beta-title">
+        <figure>
+          <img src="project-beta.png" alt="Screenshot of Project Beta" width="320" height="180" />
+          <figcaption>Project Beta — API platform</figcaption>
+        </figure>
+        <h3 id="proj-beta-title">Project Beta</h3>
+        <p>Project Beta is a backend platform exposing a GraphQL API used by several client apps. I designed schema and resolvers, added caching layers, and improved observability with structured logging and metrics.</p>
+        <p><strong>Tech:</strong> Node.js, GraphQL, Redis, Docker</p>
+      </article>
+
+      <article class="project" aria-labelledby="proj-gamma-title">
+        <figure>
+          <img src="project-gamma.png" alt="Screenshot of Project Gamma" width="320" height="180" />
+          <figcaption>Project Gamma — developer tools</figcaption>
+        </figure>
+        <h3 id="proj-gamma-title">Project Gamma</h3>
+        <p>Project Gamma is a collection of developer tools and CLI utilities that automate build and release tasks. I implemented cross-platform scripts, improved CI/CD pipelines, and added comprehensive test coverage to reduce release risk.</p>
+        <p><strong>Tech:</strong> Python, Bash, GitHub Actions, Docker</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-heading" role="region">
+    <header>
+      <h2 id="contact-heading">Contact</h2>
+      <p>Have a question or want to work together? Send a message and I'll get back to you.</p>
+    </header>
+
+  <form class="contact-form" action="#" method="post" aria-label="Contact form" role="form">
+      <div class="form-row">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" required autocomplete="name" />
+      </div>
+
+      <div class="form-row">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" required autocomplete="email" />
+      </div>
+
+      <div class="form-row">
+        <label for="contact-subject">Subject</label>
+        <input id="contact-subject" name="subject" type="text" required />
+      </div>
+
+      <div class="form-row">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="6" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <button type="submit">Send Message</button>
+      </div>
+    </form>
+  </section>
+
+  <footer role="contentinfo">
+    <small>&copy; 2025 Your Name</small>
+  </footer>
+
+  <script>
+  // Small nav toggle for mobile: toggles aria-expanded and an 'open' class on the nav
+  document.addEventListener('DOMContentLoaded', function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('primary-navigation');
+    if (!toggle || !nav) return;
+    toggle.addEventListener('click', function () {
+      var expanded = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+  });
+  </script>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* Minimal responsive styles for header, navigation and About Me section */
+:root{
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #0366d6;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  line-height:1.5;
+  color:var(--text);
+  background:var(--bg);
+}
+
+a{color:var(--accent);text-decoration:none}
+/* Visible focus styles for keyboard users */
+/* Prefer :focus-visible where supported, fall back to :focus */
+a:focus, a:focus-visible,
+button:focus, button:focus-visible,
+input:focus, input:focus-visible,
+textarea:focus, textarea:focus-visible,
+select:focus, select:focus-visible{
+  outline:3px solid rgba(3,102,214,0.9);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.nav-toggle:focus, .nav-toggle:focus-visible{outline:3px solid rgba(3,102,214,0.9); outline-offset:3px}
+
+/* Keep a gentler style for mouse focus on anchors */
+a:focus:not(:focus-visible){outline:2px solid rgba(3,102,214,.25);outline-offset:2px}
+
+/* Skip link: hidden off-screen until focused */
+.skip-link{
+  position:absolute;
+  left:-999px;
+  top:auto;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+}
+.skip-link:focus, .skip-link:active, .skip-link:focus-visible{
+  position:fixed;
+  left:1rem;
+  top:1rem;
+  width:auto;
+  height:auto;
+  padding:.5rem .75rem;
+  background:var(--accent);
+  color:#ffffff;
+  border-radius:6px;
+  z-index:1001;
+  text-decoration:none;
+}
+
+.header-inner{
+  max-width:1100px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0.75rem 1rem;
+}
+
+.logo{display:flex;align-items:center;gap:.5rem}
+.logo img{display:block}
+.site-title{font-weight:600}
+
+.nav-toggle{
+  background:transparent;
+  border:1px solid transparent;
+  padding:.4rem .6rem;
+  border-radius:6px;
+  font-size:1.1rem;
+  cursor:pointer;
+}
+.nav-toggle:focus{outline:2px solid rgba(0,0,0,.12)}
+
+.primary-navigation ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.primary-navigation a{display:inline-block;padding:.35rem .25rem}
+.primary-navigation a[aria-current="page"]{font-weight:600}
+
+/* About Me section */
+.about-me{
+  max-width:820px;
+  margin:2rem auto;
+  padding:1rem;
+}
+.about-me header h2{margin-top:0}
+
+/* Footer */
+footer small{display:block;text-align:center;padding:1rem 0;color:var(--muted)}
+
+/* Responsive behavior: collapse nav into a menu for small screens */
+@media (max-width:700px){
+  .nav-toggle{display:inline-flex}
+  .primary-navigation{
+    position:absolute;
+    top:64px;
+    right:1rem;
+    background:var(--bg);
+    padding:0.75rem 1rem;
+    border-radius:8px;
+    box-shadow:0 8px 24px rgba(15,23,42,0.08);
+    display:none;
+    min-width:160px;
+    z-index:100;
+  }
+  .primary-navigation.open{display:block}
+  .primary-navigation ul{flex-direction:column;gap:.5rem}
+  /* small adjustments for header spacing on mobile */
+  .header-inner{padding:0.5rem 1rem}
+}
